@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chatbox Praktikum</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial;
+        }
+
+        /* Posisi persis di pojok kanan bawah */
+        .chat-wrapper {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            width: 400px;
+            border: 1px solid black;
+            background: white;
+        }
+
+        /* Area pesan (mirip screenshot)*/
+        #chat-display {
+            width: 100%;
+            height: 250px;
+            border-bottom: 1px solid black;
+            padding: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+            white-space: pre-line; /* supaya line break seperti contoh */
+            overflow-y: auto;
+        }
+
+        /* Input + tombol kirim */
+        .input-area {
+            display: flex;
+            width: 100%;
+        }
+
+        #message-input {
+            flex: 1;
+            padding: 5px;
+            border: none;
+            border-right: 1px solid black;
+            font-size: 14px;
+        }
+
+        #send-btn {
+            width: 60px;
+            border: none;
+            background: #e0e0e0;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="chat-wrapper">
+    <div id="chat-display">
+hello
+Apa kabar
+baik ya ?
+iya nih
+    </div>
+
+    <div class="input-area">
+        <input id="message-input" type="text" placeholder="ketik pesan...">
+        <button id="send-btn">Kirim</button>
+    </div>
+</div>
+
+
+<script>
+    const display = document.getElementById("chat-display");
+    const input = document.getElementById("message-input");
+    const sendBtn = document.getElementById("send-btn");
+
+    function sendMessage() {
+        const text = input.value.trim();
+        if (text === "") return;
+
+        display.innerText += "\n" + text;
+        display.scrollTop = display.scrollHeight;
+        input.value = "";
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+
+    input.addEventListener("keypress", function (e) {
+        if (e.key === "Enter") sendMessage();
+    });
+</script>
+
+</body>
+</html>

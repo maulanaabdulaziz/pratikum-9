@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Image Picker</title>
+    <style>
+        #preview {
+            margin-top: 20px;
+            width: 350px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h3>Image_Picker.html</h3>
+
+    <select id="imageSelect" onchange="showImage()">
+        <option value="">-- Pilih Gambar --</option>
+        <option value="img/bison.jpg">Bison</option>
+        <option value="img/gorilla.jpg">Gorilla</option>
+        <option value="img/lion.jpg">Lion</option>
+        <option value="img/tiger.jpg">Tiger</option>
+        <option value="img/bear.jpg">Bear</option>
+        <option value="img/elephant.jpg">Elephant</option>
+    </select>
+
+
+    <br><br>
+    <img id="preview" src="" alt="">
+
+    <script>
+        function showImage() {
+            const fileName = document.getElementById("imageSelect").value;
+
+            if (fileName !== "") {
+                document.getElementById("preview").src = fileName;
+                alert("Ini gambar " + fileName);
+            } else {
+                document.getElementById("preview").src = "";
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
